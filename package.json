@@ -7,12 +7,12 @@
   "author": "Ivan Vilanculo",
   "license": "MIT",
   "scripts": {
-    "build:lib": "rollup -c",
-    "build:example": "cd example && yarn install && yarn build",
-    "build": "yarn build:lib && yarn build:example",
-    "dev": "concurrently --kill-others \"yarn dev:lib\" \"yarn dev:example\"",
-    "dev:lib": "yarn copytablercsstodis && rollup -c -w",
-    "dev:example": "cd example && yarn install && yarn dev",
+    "build:lib": "node init && rollup -c",
+    "build:example": "node init && cd example && yarn install && yarn build",
+    "build": "node init && yarn build:lib && yarn build:example",
+    "dev": "node init && concurrently --kill-others \"yarn dev:lib\" \"yarn dev:example\"",
+    "dev:lib": "node init && yarn copytablercsstodis && rollup -c -w",
+    "dev:example": "node init && cd example && yarn install && yarn dev",
     "copytablercsstodis": "mkdir -p dist && cp -r node_modules/tabler-ui/dist/assets/css node_modules/tabler-ui/dist/assets/fonts node_modules/tabler-ui/dist/assets/images dist/",
     "deploy": "yarn build:example && gh-pages -d example/dist"
   },
